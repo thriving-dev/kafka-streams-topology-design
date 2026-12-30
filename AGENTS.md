@@ -6,22 +6,22 @@ KSTD is an open standard for drawing Kafka Streams topologies and a companion Ex
 
 ## Where to work
 
-- `docs/` is the Astro 5 project. It uses Starlight and Tailwind CSS 3 and builds a static site for Vercel. The root `README.md` is the GitHub introduction. `docs/README.md` is starter boilerplate.
-- `docs/src/content/docs/` contains the published MDX. Start with `index.mdx` for the landing page, `guide/03_kstd-standard.mdx` for diagram conventions and `notation/01_overview.mdx` for the component index.
-- `docs/src/globals.ts` holds the library version, the library download and install links, and other project links.
+- `website/` is the Astro 5 project. It uses Starlight and Tailwind CSS 3 and builds a static site for Vercel. The root `README.md` is the GitHub introduction. `website/README.md` is starter boilerplate.
+- `website/src/content/docs/` contains the published MDX. Start with `index.mdx` for the landing page, `guide/03_kstd-standard.mdx` for diagram conventions and `notation/01_overview.mdx` for the component index.
+- `website/src/globals.ts` holds the library version, the library download and install links, and other project links.
 - `lib/` holds versioned Excalidraw library releases. Preserve prior releases. These are large JSON exports, so inspect specific fields programmatically and avoid reformatting entire files.
 
 ## Local development and checks
 
-Run package commands from `docs/` with pnpm and the committed `pnpm-lock.yaml`. If pnpm picks up an unrelated parent workspace, use `corepack pnpm@10.22.0 --ignore-workspace` in place of `pnpm` below.
+Run package commands from `website/` with pnpm and the committed `pnpm-lock.yaml`. If pnpm picks up an unrelated parent workspace, use `corepack pnpm@10.22.0 --ignore-workspace` in place of `pnpm` below.
 
 ```sh
-cd docs
+cd website
 pnpm install --frozen-lockfile
 pnpm dev                         # http://localhost:4321
 ```
 
-For site changes, stop the dev server and run the following from `docs/`. The repository has no CI workflows, so run these before pushing.
+For site changes, stop the dev server and run the following from `website/`. The repository has no CI workflows, so run these before pushing.
 
 ```sh
 pnpm build                       # astro check && astro build
@@ -36,7 +36,7 @@ pnpm test:e2e                    # or target a spec, e.g. pnpm test:e2e e2e/navi
 
 ## Editing the site
 
-Paths below are relative to `docs/`.
+Paths below are relative to `website/`.
 
 - Starlight generates the Guide and Notation sidebars from their directories. Follow the numbered filenames, set an explicit `slug` and `sidebar.order` in frontmatter, and link by public slug.
 - Keep the page heading in MDX (usually `# {frontmatter.title}`) because `OPageTitle.astro` replaces Starlight’s default heading.
@@ -49,9 +49,9 @@ Paths below are relative to `docs/`.
 ## Library releases
 
 1. Add the export to `lib/` under a new versioned filename.
-2. In `docs/src/globals.ts`, update `latestVersion`, `lib.filename` and `lib.download`. Each spells out the version separately.
-3. Update the version badge assertion in `docs/e2e/navigation.spec.ts`.
-4. Update both `CHANGELOG.md` and `docs/src/content/docs/guide/99_changelog.mdx`. The website keeps its own illustrated copy. Check the release notes and shape count (the length of `libraryItems`) against the export.
+2. In `website/src/globals.ts`, update `latestVersion`, `lib.filename` and `lib.download`. Each spells out the version separately.
+3. Update the version badge assertion in `website/e2e/navigation.spec.ts`.
+4. Update both `CHANGELOG.md` and `website/src/content/docs/guide/99_changelog.mdx`. The website keeps its own illustrated copy. Check the release notes and shape count (the length of `libraryItems`) against the export.
 
 The one-click install URL points to Excalidraw’s library catalog and is separate from the GitHub download.
 
